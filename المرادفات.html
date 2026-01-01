@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>معهد لوس أنجلوس - قسم المرادفات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* أنماط عامة مشتركة بين جميع الصفحات */
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #4a148c;
+            --accent-color: #ff6f00;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --success-color: #2e7d32;
+            --warning-color: #f57c00;
+            --gradient-primary: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            --gradient-secondary: linear-gradient(135deg, #4a148c 0%, #6a1b9a 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6f00 0%, #ff9800 100%);
+            --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --bg-color: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 100%);
+            --text-color: #333;
+            --card-bg: white;
+            --input-bg: white;
+            --border-color: rgba(26, 35, 126, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-color: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+            --text-color: #f0f0f0;
+            --card-bg: #2d2d2d;
+            --input-bg: #3d3d3d;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --dark-color: #f0f0f0;
+            --light-color: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', 'Tajawal', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 16px;
+            background-attachment: fixed;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* تنسيق النصوص الإنجليزية */
+        .english-text {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: embed;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 80px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 70%;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            overflow: hidden;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .control-btn:active::after {
+            width: 100%;
+            height: 100%;
+        }
+
+        .control-btn:hover, .control-btn:active {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 300px;
+            background: var(--card-bg);
+            height: calc(100vh - 80px);
+            position: fixed;
+            right: -300px;
+            top: 80px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            padding-bottom: 30px;
+            border-top-left-radius: 25px;
+            border-bottom-left-radius: 25px;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            background: var(--gradient-primary);
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-section {
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 10px;
+        }
+
+        .nav-section h3 i {
+            font-size: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(26, 35, 126, 0.1), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::before, .nav-links a.active::before {
+            width: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(26, 35, 126, 0.05);
+            color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+
+        .nav-links i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* طبقة التعتيم */
+        .sidebar-overlay {
+            position: fixed;
+            top: 80px;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+            backdrop-filter: blur(3px);
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            margin-top: 80px;
+            padding: 25px 20px;
+            min-height: calc(100vh - 80px);
+            width: 100%;
+            transition: all 0.4s ease;
+        }
+
+        /* رأس الصفحات الداخلية */
+        .page-header {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .page-title-container h2 {
+            font-size: 1.7rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title-container h2 i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-title-container p {
+            color: var(--text-color);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* زر العائمة */
+        .floating-action-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(255, 111, 0, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-action-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* بحث وتصفية */
+        .search-container {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Cairo', sans-serif;
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+        }
+
+        .search-btn {
+            padding: 16px 25px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-3px);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* بطاقات المرادفات */
+        .synonyms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .synonyms-container {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .synonyms-container {
+                grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            }
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .word-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ألوان مختلفة لكل بطاقة حسب الحرف الأول */
+        .word-card[data-letter="A"], .word-card[data-letter="a"] {
+            border-top: 5px solid #ff6f00;
+            background: linear-gradient(135deg, rgba(255, 111, 0, 0.08), rgba(255, 152, 0, 0.05));
+        }
+        
+        .word-card[data-letter="B"], .word-card[data-letter="b"] {
+            border-top: 5px solid #d32f2f;
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.08), rgba(183, 28, 28, 0.05));
+        }
+        
+        .word-card[data-letter="C"], .word-card[data-letter="c"] {
+            border-top: 5px solid #7b1fa2;
+            background: linear-gradient(135deg, rgba(123, 31, 162, 0.08), rgba(106, 27, 154, 0.05));
+        }
+        
+        .word-card[data-letter="D"], .word-card[data-letter="d"] {
+            border-top: 5px solid #303f9f;
+            background: linear-gradient(135deg, rgba(48, 63, 159, 0.08), rgba(26, 35, 126, 0.05));
+        }
+        
+        .word-card[data-letter="E"], .word-card[data-letter="e"] {
+            border-top: 5px solid #388e3c;
+            background: linear-gradient(135deg, rgba(56, 142, 60, 0.08), rgba(27, 94, 32, 0.05));
+        }
+        
+        .word-card[data-letter="F"], .word-card[data-letter="f"] {
+            border-top: 5px solid #f57c00;
+            background: linear-gradient(135deg, rgba(245, 124, 0, 0.08), rgba(239, 108, 0, 0.05));
+        }
+        
+        .word-card[data-letter="G"], .word-card[data-letter="g"] {
+            border-top: 5px solid #00796b;
+            background: linear-gradient(135deg, rgba(0, 121, 107, 0.08), rgba(0, 105, 92, 0.05));
+        }
+        
+        .word-card[data-letter="H"], .word-card[data-letter="h"] {
+            border-top: 5px solid #5d4037;
+            background: linear-gradient(135deg, rgba(93, 64, 55, 0.08), rgba(78, 52, 46, 0.05));
+        }
+        
+        .word-card[data-letter="I"], .word-card[data-letter="i"] {
+            border-top: 5px solid #c2185b;
+            background: linear-gradient(135deg, rgba(194, 24, 91, 0.08), rgba(173, 20, 87, 0.05));
+        }
+        
+        .word-card[data-letter="J"], .word-card[data-letter="j"] {
+            border-top: 5px solid #0288d1;
+            background: linear-gradient(135deg, rgba(2, 136, 209, 0.08), rgba(2, 119, 189, 0.05));
+        }
+        
+        .word-card[data-letter="K"], .word-card[data-letter="k"] {
+            border-top: 5px solid #ad1457;
+            background: linear-gradient(135deg, rgba(173, 20, 87, 0.08), rgba(136, 14, 79, 0.05));
+        }
+        
+        .word-card[data-letter="L"], .word-card[data-letter="l"] {
+            border-top: 5px solid #0097a7;
+            background: linear-gradient(135deg, rgba(0, 151, 167, 0.08), rgba(0, 131, 143, 0.05));
+        }
+        
+        .word-card[data-letter="M"], .word-card[data-letter="m"] {
+            border-top: 5px solid #ff8f00;
+            background: linear-gradient(135deg, rgba(255, 143, 0, 0.08), rgba(255, 111, 0, 0.05));
+        }
+        
+        .word-card[data-letter="N"], .word-card[data-letter="n"] {
+            border-top: 5px solid #2e7d32;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.08), rgba(56, 142, 60, 0.05));
+        }
+        
+        .word-card[data-letter="O"], .word-card[data-letter="o"] {
+            border-top: 5px solid #6a1b9a;
+            background: linear-gradient(135deg, rgba(106, 27, 154, 0.08), rgba(123, 31, 162, 0.05));
+        }
+        
+        .word-card[data-letter="P"], .word-card[data-letter="p"] {
+            border-top: 5px solid #f4511e;
+            background: linear-gradient(135deg, rgba(244, 81, 30, 0.08), rgba(230, 81, 0, 0.05));
+        }
+        
+        .word-card[data-letter="Q"], .word-card[data-letter="q"] {
+            border-top: 5px solid #004d40;
+            background: linear-gradient(135deg, rgba(0, 77, 64, 0.08), rgba(0, 77, 64, 0.05));
+        }
+        
+        .word-card[data-letter="R"], .word-card[data-letter="r"] {
+            border-top: 5px solid #9c27b0;
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.08), rgba(142, 36, 170, 0.05));
+        }
+        
+        .word-card[data-letter="S"], .word-card[data-letter="s"] {
+            border-top: 5px solid #1976d2;
+            background: linear-gradient(135deg, rgba(25, 118, 210, 0.08), rgba(21, 101, 192, 0.05));
+        }
+        
+        .word-card[data-letter="T"], .word-card[data-letter="t"] {
+            border-top: 5px solid #d81b60;
+            background: linear-gradient(135deg, rgba(216, 27, 96, 0.08), rgba(194, 24, 91, 0.05));
+        }
+        
+        .word-card[data-letter="U"], .word-card[data-letter="u"] {
+            border-top: 5px solid #43a047;
+            background: linear-gradient(135deg, rgba(67, 160, 71, 0.08), rgba(56, 142, 60, 0.05));
+        }
+        
+        .word-card[data-letter="V"], .word-card[data-letter="v"] {
+            border-top: 5px solid #5e35b1;
+            background: linear-gradient(135deg, rgba(94, 53, 177, 0.08), rgba(81, 45, 168, 0.05));
+        }
+        
+        .word-card[data-letter="W"], .word-card[data-letter="w"] {
+            border-top: 5px solid #e65100;
+            background: linear-gradient(135deg, rgba(230, 81, 0, 0.08), rgba(230, 81, 0, 0.05));
+        }
+        
+        .word-card[data-letter="X"], .word-card[data-letter="x"] {
+            border-top: 5px solid #3949ab;
+            background: linear-gradient(135deg, rgba(57, 73, 171, 0.08), rgba(48, 63, 159, 0.05));
+        }
+        
+        .word-card[data-letter="Y"], .word-card[data-letter="y"] {
+            border-top: 5px solid #00838f;
+            background: linear-gradient(135deg, rgba(0, 131, 143, 0.08), rgba(0, 105, 92, 0.05));
+        }
+        
+        .word-card[data-letter="Z"], .word-card[data-letter="z"] {
+            border-top: 5px solid #c62828;
+            background: linear-gradient(135deg, rgba(198, 40, 40, 0.08), rgba(183, 28, 28, 0.05));
+        }
+
+        .word-header {
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .word-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            direction: ltr;
+            text-align: center;
+            color: #1a237e;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .word-display:hover {
+            background: rgba(26, 35, 126, 0.05);
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .word-display {
+            color: #ffffff;
+        }
+
+        .word-display:active {
+            transform: scale(0.95);
+        }
+
+        .word-meaning {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        body.dark-mode .word-meaning {
+            color: #f0f0f0;
+        }
+
+        .word-phonetic {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            direction: ltr;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #666;
+            text-align: center;
+            display: inline-block;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .word-phonetic:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        body.dark-mode .word-phonetic {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+
+        .word-phonetic:active {
+            transform: translateY(0);
+        }
+
+        .word-body {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid var(--border-color);
+        }
+
+        body.dark-mode .word-body {
+            background: rgba(45, 45, 45, 0.7);
+        }
+
+        .synonyms-section {
+            margin-bottom: 25px;
+        }
+
+        .synonyms-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .synonyms-section h4 i {
+            font-size: 1rem;
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .synonyms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .synonym-item {
+            background: rgba(46, 125, 50, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .synonym-item:hover {
+            background: rgba(46, 125, 50, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+        }
+
+        .synonym-item:active {
+            transform: translateY(-2px);
+        }
+
+        .synonym-word {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            direction: ltr;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2E7D32;
+            margin-bottom: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .synonym-item:hover .synonym-word {
+            color: #1B5E20;
+        }
+
+        .synonym-meaning {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .antonyms-section {
+            margin-bottom: 25px;
+        }
+
+        .antonyms-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .antonyms-section h4 i {
+            font-size: 1rem;
+            background: linear-gradient(135deg, #d32f2f, #f44336);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .antonyms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .antonym-item {
+            background: rgba(211, 47, 47, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(211, 47, 47, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .antonym-item:hover {
+            background: rgba(211, 47, 47, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.2);
+        }
+
+        .antonym-item:active {
+            transform: translateY(-2px);
+        }
+
+        .antonym-word {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            direction: ltr;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .antonym-item:hover .antonym-word {
+            color: #B71C1C;
+        }
+
+        .antonym-meaning {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .pronunciation-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .pronunciation-btn {
+            padding: 12px 25px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .pronunciation-btn:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-3px);
+        }
+
+        .pronunciation-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .pronunciation-btn.word {
+            background: linear-gradient(135deg, #1a237e, #283593);
+        }
+
+        .pronunciation-btn.synonyms {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+        }
+
+        .pronunciation-btn.antonyms {
+            background: linear-gradient(135deg, #d32f2f, #f44336);
+        }
+
+        /* قسم شرح الأنواع */
+        .explanation-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .type-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .type-info {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .type-card {
+            background: rgba(26, 35, 126, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            background: rgba(26, 35, 126, 0.1);
+        }
+
+        .type-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .type-card ul {
+            list-style-position: inside;
+            padding-right: 15px;
+        }
+
+        .type-card li {
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        /* إحصائيات المرادفات */
+        .synonyms-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .synonyms-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-top: 6px solid #1a237e;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card i {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #1a237e, #283593);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1a237e;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 90%;
+            max-width: 400px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+            border-left: 5px solid var(--success-color);
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification.error {
+            border-left-color: #d32f2f;
+        }
+
+        .notification.info {
+            border-left-color: var(--primary-color);
+        }
+
+        .notification i {
+            font-size: 1.8rem;
+            color: var(--success-color);
+        }
+
+        .notification.error i {
+            color: #d32f2f;
+        }
+
+        .notification.info i {
+            color: var(--primary-color);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .notification p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* التذييل */
+        .footer {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,0 L1000,100 L0,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover, .footer-section a:active {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تطبيقات متجاوبة */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* حالة عدم وجود نتائج */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-color);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* أزرار الصفحة */
+        .page-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 140px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .action-btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .action-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: #eef2ff;
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .action-btn.secondary {
+            background: #3d3d3d;
+            color: #f0f0f0;
+        }
+
+        .action-btn:active {
+            transform: translateY(3px);
+        }
+
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* زر اللهجات */
+        .dialect-selector {
+            display: flex;
+            gap: 5px;
+            background: rgba(33, 150, 243, 0.05);
+            padding: 5px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .dialect-btn {
+            padding: 8px 15px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            color: var(--text-color);
+            flex: 1;
+        }
+
+        .dialect-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* فئات الكلمات */
+        .word-category-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .noun-category {
+            background: rgba(33, 150, 243, 0.15);
+            color: #1565C0;
+            border: 1px solid #2196F3;
+        }
+
+        .verb-category {
+            background: rgba(76, 175, 80, 0.15);
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+        }
+
+        .adjective-category {
+            background: rgba(255, 152, 0, 0.15);
+            color: #EF6C00;
+            border: 1px solid #FF9800;
+        }
+
+        .adverb-category {
+            background: rgba(156, 39, 176, 0.15);
+            color: #7B1FA2;
+            border: 1px solid #9C27B0;
+        }
+
+        .level-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .level-beginner {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+        }
+
+        .level-intermediate {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+
+        .level-advanced {
+            background: linear-gradient(135deg, #F44336, #D32F2F);
+        }
+
+        .level-pro {
+            background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+        }
+
+        /* تصميم متجاوب للشبكات */
+        @media (max-width: 768px) {
+            .synonyms-grid, .antonyms-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            
+            .synonym-item, .antonym-item {
+                padding: 12px;
+            }
+            
+            .synonym-word, .antonym-word {
+                font-size: 1rem;
+            }
+            
+            .synonym-meaning, .antonym-meaning {
+                font-size: 0.85rem;
+            }
+            
+            .pronunciation-controls {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .synonyms-grid, .antonyms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* تأثير النقر */
+        .click-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(26, 35, 126, 0.2);
+            transform: scale(0);
+            animation: click-animation 0.5s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes click-animation {
+            to {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر العائمة -->
+    <div class="floating-action-btn" onclick="scrollToTop()" title="انتقل للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- طبقة التعتيم -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- الشريط العلوي -->
+    <div class="top-bar">
+        <div class="logo-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="شعار المعهد" class="logo-img" id="topLogo">
+            <div class="logo-text">
+                <h1 class="text-truncate">معهد لوس أنجلوس</h1>
+                <p class="text-truncate">الأستاذ محمد عمر شائف الصبيحي - قسم المرادفات</p>
+            </div>
+        </div>
+        
+        <div class="user-controls">
+            <button class="control-btn" id="practiceBtn" title="تمارين المرادفات">
+                <i class="fas fa-pen"></i>
+            </button>
+            <button class="control-btn" id="textToSpeechBtn" title="نطق الكلمات">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <button class="control-btn" id="toggleSidebar" title="القائمة الجانبية">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-graduation-cap"></i> معهد لوس أنجلوس</h3>
+            <p>نظام التعليم المتكامل 2026</p>
+        </div>
+        
+        <div class="nav-section">
+            <h3><i class="fas fa-home"></i> التنقل الرئيسي</h3>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="favorites.html"><i class="fas fa-heart"></i> المفضلة</a></li>
+                <li><a href="grammar.html"><i class="fas fa-book"></i> القواعد الشاملة</a></li>
+                <li><a href="phrasalverbs.html"><i class="fas fa-bolt"></i> الأفعال المركبة</a></li>
+                <li><a href="synonyms.html" class="active"><i class="fas fa-thesaurus"></i> المرادفات</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-section">
+            <h3><i class="fas fa-language"></i> المراجع اللغوية</h3>
+            <ul class="nav-links">
+                <li><a href="daily-sentences.html"><i class="fas fa-calendar-day"></i> الجمل اليومية</a></li>
+                <li><a href="wisdom.html"><i class="fas fa-brain"></i> الحكم والأقوال</a></li>
+                <li><a href="idioms.html"><i class="fas fa-comments"></i> التعبيرات الأمريكية</a></li>
+                <li><a href="slang.html"><i class="fas fa-fire"></i> المصطلحات العامية</a></li>
+                <li><a href="internet-symbols.html"><i class="fas fa-hashtag"></i> رموز الإنترنت</a></li>
+                <li><a href="homophones.html"><i class="fas fa-sound"></i> الكلمات المتشابهة</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-section">
+            <h3><i class="fas fa-star"></i> أقسام خاصة</h3>
+            <ul class="nav-links">
+                <li><a href="tongue-twisters.html"><i class="fas fa-tongue"></i> Tongue Twisters</a></li>
+                <li><a href="common-mistakes.html"><i class="fas fa-exclamation-triangle"></i> الأخطاء الشائعة</a></li>
+                <li><a href="speeches.html"><i class="fas fa-microphone"></i> الخطابات الثقافية</a></li>
+                <li><a href="alphabets.html"><i class="fas fa-font"></i> الأحرف الإنجليزية</a></li>
+                <li><a href="text-to-speech.html"><i class="fas fa-microphone-alt"></i> نطق النصوص</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-section">
+            <h3><i class="fas fa-info-circle"></i> حول المعهد</h3>
+            <ul class="nav-links">
+                <li><a href="about.html"><i class="fas fa-university"></i> عن المعهد</a></li>
+                <li><a href="professor.html"><i class="fas fa-chalkboard-teacher"></i> الأستاذ المشرف</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content" id="mainContent">
+        <div class="app-container">
+            <!-- رأس الصفحة -->
+            <div class="page-header animate-on-scroll">
+                <div class="page-title-container">
+                    <h2><i class="fas fa-thesaurus"></i> قسم المرادفات - English Synonyms</h2>
+                    <p>تعلم المرادفات والأضداد الإنجليزية لتحسين مفرداتك وتطوير مهاراتك في الكتابة والتحدث</p>
+                </div>
+                
+                <div class="page-actions">
+                    <button class="action-btn primary" onclick="printSynonyms()">
+                        <i class="fas fa-print"></i> طباعة المرادفات
+                    </button>
+                    <button class="action-btn secondary" onclick="showBeginnerWords()">
+                        <i class="fas fa-star"></i> مستوى مبتدئ
+                    </button>
+                    <button class="action-btn secondary" onclick="showAdvancedWords()">
+                        <i class="fas fa-graduation-cap"></i> مستوى متقدم
+                    </button>
+                </div>
+            </div>
+            
+            <!-- إحصائيات -->
+            <div class="synonyms-stats animate-on-scroll">
+                <div class="stat-card">
+                    <i class="fas fa-thesaurus"></i>
+                    <div class="stat-number" id="totalWords">25</div>
+                    <div class="stat-label">كلمة رئيسية</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <div class="stat-number" id="synonymsCount">150</div>
+                    <div class="stat-label">مرادف مختلف</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-times-circle"></i>
+                    <div class="stat-number" id="antonymsCount">125</div>
+                    <div class="stat-label">ضد مختلف</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-microphone-alt"></i>
+                    <div class="stat-number" id="meaningsCount">300</div>
+                    <div class="stat-label">معنى مختلف</div>
+                </div>
+            </div>
+            
+            <!-- خيارات اللهجة -->
+            <div class="search-container animate-on-scroll">
+                <div class="search-title">
+                    <i class="fas fa-language"></i>
+                    <h3>ابحث عن المرادفات</h3>
+                </div>
+                
+                <div class="dialect-selector">
+                    <button class="dialect-btn active" onclick="setDialect('en-US')">
+                        <i class="fas fa-flag-usa"></i> أمريكي
+                    </button>
+                    <button class="dialect-btn" onclick="setDialect('en-GB')">
+                        <i class="fas fa-flag-uk"></i> بريطاني
+                    </button>
+                    <button class="dialect-btn" onclick="setDialect('en-AU')">
+                        <i class="fas fa-globe"></i> أسترالي
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" id="synonymsSearchInput" placeholder="ابحث عن كلمة أو معنى: happy, sad, big, small...">
+                    <button class="search-btn" onclick="searchSynonyms()">
+                        <i class="fas fa-search"></i> بحث
+                    </button>
+                </div>
+                
+                <div class="search-filters">
+                    <button class="filter-btn active" data-filter="all" onclick="filterSynonyms('all')">جميع الكلمات</button>
+                    <button class="filter-btn" data-filter="beginner" onclick="filterSynonyms('beginner')">مبتدئ</button>
+                    <button class="filter-btn" data-filter="intermediate" onclick="filterSynonyms('intermediate')">متوسط</button>
+                    <button class="filter-btn" data-filter="advanced" onclick="filterSynonyms('advanced')">متقدم</button>
+                </div>
+            </div>
+            
+            <!-- شرح أنواع المرادفات -->
+            <div class="explanation-section animate-on-scroll">
+                <div class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>ما هي المرادفات والأضداد ولماذا نتعلمها؟</h3>
+                </div>
+                
+                <p>المرادفات (Synonyms) هي كلمات مختلفة تعطي نفس المعنى أو معنى قريباً. الأضداد (Antonyms) هي كلمات تعطي معنى معاكساً. تعلم المرادفات والأضداد يساعد في:</p>
+                
+                <div class="type-info">
+                    <div class="type-card">
+                        <h4><i class="fas fa-pen" style="color: #4CAF50;"></i> تحسين التعبير الكتابي</h4>
+                        <ul>
+                            <li>تجنب تكرار نفس الكلمات</li>
+                            <li>إضافة تنوع وجمالية للنص</li>
+                            <li>التعبير عن المعاني بدقة أكبر</li>
+                            <li>جعل الكتابة أكثر قوة وتأثيراً</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="type-card">
+                        <h4><i class="fas fa-microphone" style="color: #2196F3;"></i> تطوير المحادثة الشفهية</h4>
+                        <ul>
+                            <li>زيادة حصيلة المفردات اللغوية</li>
+                            <li>التحدث بطلاقة وثقة أكبر</li>
+                            <li>التعبير عن الأفكار بطرق متنوعة</li>
+                            <li>تحسين مهارات التواصل الاجتماعي</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="type-card">
+                        <h4><i class="fas fa-brain" style="color: #9C27B0;"></i> الفوائد المعرفية</h4>
+                        <ul>
+                            <li>تقوية الذاكرة اللغوية</li>
+                            <li>تحسين الفهم القرائي</li>
+                            <li>زيادة المرونة الذهنية</li>
+                            <li>تعزيز مهارات التفكير التحليلي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قائمة المرادفات -->
+            <div class="synonyms-container" id="synonymsContainer">
+                <!-- المرادفات الإنجليزية سيتم إضافتها هنا بواسطة JavaScript -->
+            </div>
+            
+            <!-- قسم استراتيجيات التعلم -->
+            <div class="explanation-section animate-on-scroll">
+                <div class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>استراتيجيات تعلم المرادفات بشكل فعال</h3>
+                </div>
+                
+                <p>إليك بعض النصائح لتعلم المرادفات والأضداد بشكل أفضل وتذكرها لفترة أطول:</p>
+                
+                <div class="type-info">
+                    <div class="type-card">
+                        <h4><i class="fas fa-book-open" style="color: #4CAF50;"></i> التعلم بالتصنيف</h4>
+                        <ul>
+                            <li>تعلم مجموعات المرادفات حسب المواضيع</li>
+                            <li>ربط الكلمات الجديدة بكلمات تعرفها</li>
+                            <li>إنشاء خرائط ذهنية للمرادفات</li>
+                            <li>تصنيف الكلمات حسب الفئات النحوية</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="type-card">
+                        <h4><i class="fas fa-gamepad" style="color: #2196F3;"></i> التعلم بالممارسة</h4>
+                        <ul>
+                            <li>استخدم الكلمات الجديدة في كتاباتك</li>
+                            <li>تحدث باستخدام المرادفات في محادثاتك</li>
+                            <li>مارس مع زملاء الدراسة</li>
+                            <li>شارك في مناقشات تستخدم كلمات جديدة</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="type-card">
+                        <h4><i class="fas fa-mobile-alt" style="color: #9C27B0;"></i> التعلم بالتقنية</h4>
+                        <ul>
+                            <li>استخدم تطبيقات تعلم المفردات</li>
+                            <li>اشترك في قنوات تعليم اللغة</li>
+                            <li>استمع إلى بودكاست تعليمية</li>
+                            <li>تابع صفحات تعليم اللغة على وسائل التواصل</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- حالة عدم وجود نتائج -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>لم يتم العثور على نتائج</h3>
+                <p>حاول استخدام كلمة أو معنى مختلف للبحث</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <div class="footer">
+        <div class="app-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>معهد لوس أنجلوس</h3>
+                    <p>مؤسسة تعليمية رائدة في تعليم اللغات والتبادل الثقافي بين الحضارات.</p>
+                    <p>تأسس عام 2010 ويضم نخبة من الأساتذة المتخصصين في اللغويات والترجمة.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الأقسام التعليمية</h3>
+                    <a href="grammar.html">القواعد الشاملة</a>
+                    <a href="phrasalverbs.html">الأفعال المركبة</a>
+                    <a href="daily-sentences.html">الجمل اليومية</a>
+                    <a href="synonyms.html">المرادفات</a>
+                    <a href="idioms.html">التعبيرات الأمريكية</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> لوس أنجلوس، كاليفورنيا، الولايات المتحدة</p>
+                    <p><i class="fas fa-phone"></i> 001-234-567-890</p>
+                    <p><i class="fas fa-envelope"></i> info@la-institute.edu</p>
+                    <p><i class="fas fa-globe"></i> www.la-institute.edu</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>نصائح لتعلم المرادفات</h3>
+                    <p>انقر على أي كلمة لسماع نطقها باللغة الإنجليزية.</p>
+                    <p>حاول استخدام كلمة جديدة واحدة على الأقل كل يوم في محادثاتك.</p>
+                    <p>تعلم مجموعات من المرادفات المتعلقة بموضوع واحد.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 معهد لوس أنجلوس للتميز اللغوي والتبادل الثقافي. جميع الحقوق محفوظة.</p>
+                <p>تحت إشراف الأستاذ محمد عمر شائف الصبيحي - قسم المرادفات الإنجليزية 2.0</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات المرادفات الإنجليزية مع معاني المرادفات والأضداد
+        const englishSynonyms = [
+            {
+                id: 1,
+                word: "Happy",
+                meaning: "سعيد",
+                phonetic: "/ˈhæpi/",
+                category: "adjective",
+                level: "beginner",
+                synonyms: [
+                    {word: "Joyful", meaning: "مبتهج، ممتلئ بالفرح"},
+                    {word: "Cheerful", meaning: "مرح، بشوش"},
+                    {word: "Glad", meaning: "مسرور، فرحان"},
+                    {word: "Delighted", meaning: "مسرور للغاية، منشرح"},
+                    {word: "Content", meaning: "راضي، قانع"},
+                    {word: "Pleased", meaning: "مسرور، مستريح"}
+                ],
+                antonyms: [
+                    {word: "Sad", meaning: "حزين، كئيب"},
+                    {word: "Unhappy", meaning: "غير سعيد، تعيس"},
+                    {word: "Miserable", meaning: "بائس، تعيس"},
+                    {word: "Depressed", meaning: "مكتئب، محبط"},
+                    {word: "Sorrowful", meaning: "حزين، محزون"}
+                ]
+            },
+            {
+                id: 2,
+                word: "Beautiful",
+                meaning: "جميل",
+                phonetic: "/ˈbjuːtɪfl/",
+                category: "adjective",
+                level: "beginner",
+                synonyms: [
+                    {word: "Pretty", meaning: "جميل، أنيق"},
+                    {word: "Lovely", meaning: "جميل، رائع"},
+                    {word: "Gorgeous", meaning: "فاتن، رائع الجمال"},
+                    {word: "Stunning", meaning: "مذهل، أخاذ"},
+                    {word: "Attractive", meaning: "جذاب، مثير للاهتمام"},
+                    {word: "Charming", meaning: "ساحر، جذاب"}
+                ],
+                antonyms: [
+                    {word: "Ugly", meaning: "قبيح، بشع"},
+                    {word: "Unattractive", meaning: "غير جذاب"},
+                    {word: "Plain", meaning: "عادي، بسيط"},
+                    {word: "Homely", meaning: "بسيط، غير جميل"},
+                    {word: "Hideous", meaning: "شائن، بشع للغاية"}
+                ]
+            },
+            {
+                id: 3,
+                word: "Big",
+                meaning: "كبير",
+                phonetic: "/bɪɡ/",
+                category: "adjective",
+                level: "beginner",
+                synonyms: [
+                    {word: "Large", meaning: "كبير، واسع"},
+                    {word: "Huge", meaning: "ضخم، هائل"},
+                    {word: "Enormous", meaning: "هائل، كبير جداً"},
+                    {word: "Massive", meaning: "ضخم، ثقيل"},
+                    {word: "Gigantic", meaning: "عملاق، كبير جداً"},
+                    {word: "Immense", meaning: "شاسع، غير محدود"}
+                ],
+                antonyms: [
+                    {word: "Small", meaning: "صغير"},
+                    {word: "Little", meaning: "صغير، قليل"},
+                    {word: "Tiny", meaning: "صغير جداً، ضئيل"},
+                    {word: "Miniature", meaning: "مصغر، صغير الحجم"},
+                    {word: "Petite", meaning: "صغير الحجم، ناعم"}
+                ]
+            },
+            {
+                id: 4,
+                word: "Fast",
+                meaning: "سريع",
+                phonetic: "/fæst/",
+                category: "adjective",
+                level: "beginner",
+                synonyms: [
+                    {word: "Quick", meaning: "سريع، خاطف"},
+                    {word: "Rapid", meaning: "سريع، عاجل"},
+                    {word: "Swift", meaning: "سريع، خفيف"},
+                    {word: "Speedy", meaning: "سريع، معجل"},
+                    {word: "Brisk", meaning: "نشيط، سريع الحركة"},
+                    {word: "Hasty", meaning: "عاجل، مستعجل"}
+                ],
+                antonyms: [
+                    {word: "Slow", meaning: "بطيء"},
+                    {word: "Sluggish", meaning: "بطيء، كسول"},
+                    {word: "Leisurely", meaning: "مريح، غير مستعجل"},
+                    {word: "Gradual", meaning: "تدريجي، بطيء"},
+                    {word: "Unhurried", meaning: "غير مستعجل، متمهل"}
+                ]
+            },
+            {
+                id: 5,
+                word: "Smart",
+                meaning: "ذكي",
+                phonetic: "/smɑːrt/",
+                category: "adjective",
+                level: "beginner",
+                synonyms: [
+                    {word: "Intelligent", meaning: "ذكي، عاقل"},
+                    {word: "Clever", meaning: "ذكي، ماهر"},
+                    {word: "Bright", meaning: "لامع الذكاء، نابغ"},
+                    {word: "Brilliant", meaning: "متألق، عبقري"},
+                    {word: "Wise", meaning: "حكيم، رشيد"},
+                    {word: "Sharp", meaning: "حاد الذكاء، سريع البديهة"}
+                ],
+                antonyms: [
+                    {word: "Stupid", meaning: "غبي، بليد"},
+                    {word: "Foolish", meaning: "أحمق، سخيف"},
+                    {word: "Dumb", meaning: "أبكم، غبي"},
+                    {word: "Unintelligent", meaning: "غير ذكي"},
+                    {word: "Ignorant", meaning: "جاهل، غير ملم"}
+                ]
+            },
+            {
+                id: 6,
+                word: "Important",
+                meaning: "مهم",
+                phonetic: "/ɪmˈpɔːrtnt/",
+                category: "adjective",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Significant", meaning: "هام، ذو دلالة"},
+                    {word: "Crucial", meaning: "حاسم، مصيري"},
+                    {word: "Vital", meaning: "حيوي، أساسي"},
+                    {word: "Essential", meaning: "أساسي، ضروري"},
+                    {word: "Critical", meaning: "حرج، حاسم"},
+                    {word: "Major", meaning: "رئيسي، كبير"}
+                ],
+                antonyms: [
+                    {word: "Unimportant", meaning: "غير مهم"},
+                    {word: "Insignificant", meaning: "تافه، غير ذي أهمية"},
+                    {word: "Trivial", meaning: "تافه، ضئيل"},
+                    {word: "Minor", meaning: "ثانوي، صغير"},
+                    {word: "Negligible", meaning: "ضئيل، يمكن إهماله"}
+                ]
+            },
+            {
+                id: 7,
+                word: "Difficult",
+                meaning: "صعب",
+                phonetic: "/ˈdɪfɪkəlt/",
+                category: "adjective",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Hard", meaning: "صعب، قاس"},
+                    {word: "Challenging", meaning: "تحدي، صعب"},
+                    {word: "Tough", meaning: "قاس، صعب"},
+                    {word: "Arduous", meaning: "شاق، مجهد"},
+                    {word: "Demanding", meaning: "متطلب، شاق"},
+                    {word: "Complicated", meaning: "معقد، متشابك"}
+                ],
+                antonyms: [
+                    {word: "Easy", meaning: "سهل"},
+                    {word: "Simple", meaning: "بسيط، سهل"},
+                    {word: "Effortless", meaning: "بدون جهد، سهل"},
+                    {word: "Straightforward", meaning: "مباشر، واضح"},
+                    {word: "Uncomplicated", meaning: "غير معقد، بسيط"}
+                ]
+            },
+            {
+                id: 8,
+                word: "Brave",
+                meaning: "شجاع",
+                phonetic: "/breɪv/",
+                category: "adjective",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Courageous", meaning: "شجاع، جريء"},
+                    {word: "Fearless", meaning: "عديم الخوف، جسور"},
+                    {word: "Bold", meaning: "جريء، مقدام"},
+                    {word: "Valiant", meaning: "شجاع، بطولي"},
+                    {word: "Heroic", meaning: "بطولي، شجاع"},
+                    {word: "Gallant", meaning: "شجاع، نبيل"}
+                ],
+                antonyms: [
+                    {word: "Cowardly", meaning: "جبان، خواف"},
+                    {word: "Fearful", meaning: "خائف، مرتعب"},
+                    {word: "Timid", meaning: "خجول، جبان"},
+                    {word: "Fainthearted", meaning: "ضعيف القلب، جبان"},
+                    {word: "Craven", meaning: "جبان، وضيع"}
+                ]
+            },
+            {
+                id: 9,
+                word: "Rich",
+                meaning: "غني",
+                phonetic: "/rɪtʃ/",
+                category: "adjective",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Wealthy", meaning: "ثري، غني"},
+                    {word: "Affluent", meaning: "ثري، موسِر"},
+                    {word: "Prosperous", meaning: "مزدهر، ناجح"},
+                    {word: "Well-off", meaning: "ميسور الحال"},
+                    {word: "Opulent", meaning: "ثرِيّ فاحش، مترف"},
+                    {word: "Moneyed", meaning: "ذي مال، غني"}
+                ],
+                antonyms: [
+                    {word: "Poor", meaning: "فقير"},
+                    {word: "Impoverished", meaning: "معدوم، فقير"},
+                    {word: "Destitute", meaning: "معدم، محروم"},
+                    {word: "Needy", meaning: "محتاج، فقير"},
+                    {word: "Penniless", meaning: "عديم النقود، مفلس"}
+                ]
+            },
+            {
+                id: 10,
+                word: "Strong",
+                meaning: "قوي",
+                phonetic: "/strɒŋ/",
+                category: "adjective",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Powerful", meaning: "قوي، مؤثر"},
+                    {word: "Mighty", meaning: "جبار، عظيم القوة"},
+                    {word: "Robust", meaning: "قوي البنية، متين"},
+                    {word: "Sturdy", meaning: "متين، قوي"},
+                    {word: "Muscular", meaning: "عضلي، قوي البنية"},
+                    {word: "Forceful", meaning: "قوي، مؤثر"}
+                ],
+                antonyms: [
+                    {word: "Weak", meaning: "ضعيف"},
+                    {word: "Frail", meaning: "هش، ضعيف"},
+                    {word: "Feeble", meaning: "ضعيف، واهن"},
+                    {word: "Fragile", meaning: "هش، سريع الكسر"},
+                    {word: "Delicate", meaning: "رقيق، حساس"}
+                ]
+            },
+            {
+                id: 11,
+                word: "Walk",
+                meaning: "يمشي",
+                phonetic: "/wɔːk/",
+                category: "verb",
+                level: "beginner",
+                synonyms: [
+                    {word: "Stroll", meaning: "يتجول، يتمشى"},
+                    {word: "Amble", meaning: "يسير ببطء، يتهادى"},
+                    {word: "Saunter", meaning: "يتمايل في مشيته"},
+                    {word: "Hike", meaning: "ينزه، يتسلق"},
+                    {word: "March", meaning: "يسير منتظماً"},
+                    {word: "Trek", meaning: "يرحل، يسير مسافة طويلة"}
+                ],
+                antonyms: [
+                    {word: "Run", meaning: "يركض"},
+                    {word: "Sprint", meaning: "يركض سريعاً"},
+                    {word: "Jog", meaning: "يركض ببطء"},
+                    {word: "Dash", meaning: "يندفع، يسرع"},
+                    {word: "Race", meaning: "يسابق، يعدو"}
+                ]
+            },
+            {
+                id: 12,
+                word: "Talk",
+                meaning: "يتكلم",
+                phonetic: "/tɔːk/",
+                category: "verb",
+                level: "beginner",
+                synonyms: [
+                    {word: "Speak", meaning: "يتحدث، ينطق"},
+                    {word: "Chat", meaning: "يدردش، يحادث"},
+                    {word: "Converse", meaning: "يتحاور، يتحدث"},
+                    {word: "Discuss", meaning: "يناقش، يبحث"},
+                    {word: "Communicate", meaning: "يتواصل"},
+                    {word: "Confer", meaning: "يتشاور، يتداول"}
+                ],
+                antonyms: [
+                    {word: "Listen", meaning: "يستمع"},
+                    {word: "Be silent", meaning: "يصمت"},
+                    {word: "Quiet", meaning: "يهدأ، يصمت"},
+                    {word: "Hush", meaning: "يسكت، يخفت"},
+                    {word: "Mute", meaning: "يُسكت، يُخمد"}
+                ]
+            },
+            {
+                id: 13,
+                word: "See",
+                meaning: "يرى",
+                phonetic: "/siː/",
+                category: "verb",
+                level: "beginner",
+                synonyms: [
+                    {word: "Look", meaning: "ينظر"},
+                    {word: "Watch", meaning: "يشاهد، يراقب"},
+                    {word: "Observe", meaning: "يرصد، يلاحظ"},
+                    {word: "View", meaning: "ينظر، يرى"},
+                    {word: "Notice", meaning: "يلاحظ، ينتبه"},
+                    {word: "Perceive", meaning: "يدرك، يلاحظ"}
+                ],
+                antonyms: [
+                    {word: "Ignore", meaning: "يتجاهل"},
+                    {word: "Overlook", meaning: "يتغاضى، يتجاهل"},
+                    {word: "Miss", meaning: "يفتقد، يغيب عنه"},
+                    {word: "Neglect", meaning: "يهمل، يتجاهل"},
+                    {word: "Disregard", meaning: "يتجاهل، يهمل"}
+                ]
+            },
+            {
+                id: 14,
+                word: "House",
+                meaning: "منزل",
+                phonetic: "/haʊs/",
+                category: "noun",
+                level: "beginner",
+                synonyms: [
+                    {word: "Home", meaning: "منزل، بيت"},
+                    {word: "Residence", meaning: "مسكن، مقر إقامة"},
+                    {word: "Dwelling", meaning: "مسكن، سكن"},
+                    {word: "Abode", meaning: "مسكن، مقر"},
+                    {word: "Habitation", meaning: "مسكن، مكان السكن"},
+                    {word: "Domestic", meaning: "منزلي، بيتي"}
+                ],
+                antonyms: [
+                    {word: "Office", meaning: "مكتب"},
+                    {word: "Workplace", meaning: "مكان العمل"},
+                    {word: "Factory", meaning: "مصنع"},
+                    {word: "Store", meaning: "متجر، مخزن"},
+                    {word: "Shop", meaning: "محل، دكان"}
+                ]
+            },
+            {
+                id: 15,
+                word: "Friend",
+                meaning: "صديق",
+                phonetic: "/frend/",
+                category: "noun",
+                level: "beginner",
+                synonyms: [
+                    {word: "Companion", meaning: "رفيق، صاحب"},
+                    {word: "Pal", meaning: "صديق، رفيق"},
+                    {word: "Buddy", meaning: "صديق، رفيق"},
+                    {word: "Mate", meaning: "رفيق، زميل"},
+                    {word: "Comrade", meaning: "رفيق، زميل"},
+                    {word: "Confidant", meaning: "صديق حميم، موثوق"}
+                ],
+                antonyms: [
+                    {word: "Enemy", meaning: "عدو"},
+                    {word: "Foe", meaning: "عدو، خصم"},
+                    {word: "Opponent", meaning: "خصم، منافس"},
+                    {word: "Rival", meaning: "منافس، ند"},
+                    {word: "Adversary", meaning: "خصم، عدو"}
+                ]
+            },
+            {
+                id: 16,
+                word: "Problem",
+                meaning: "مشكلة",
+                phonetic: "/ˈprɒbləm/",
+                category: "noun",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Issue", meaning: "قضية، مسألة"},
+                    {word: "Difficulty", meaning: "صعوبة، مشكلة"},
+                    {word: "Trouble", meaning: "مشكلة، متاعب"},
+                    {word: "Challenge", meaning: "تحدي، صعوبة"},
+                    {word: "Dilemma", meaning: "معضلة، ورطة"},
+                    {word: "Obstacle", meaning: "عقبة، حاجز"}
+                ],
+                antonyms: [
+                    {word: "Solution", meaning: "حل"},
+                    {word: "Answer", meaning: "إجابة، حل"},
+                    {word: "Resolution", meaning: "حل، قرار"},
+                    {word: "Fix", meaning: "إصلاح، حل"},
+                    {word: "Remedy", meaning: "علاج، حل"}
+                ]
+            },
+            {
+                id: 17,
+                word: "Success",
+                meaning: "نجاح",
+                phonetic: "/səkˈses/",
+                category: "noun",
+                level: "intermediate",
+                synonyms: [
+                    {word: "Achievement", meaning: "إنجاز، تحقيق"},
+                    {word: "Accomplishment", meaning: "إنجاز، تحقيق"},
+                    {word: "Victory", meaning: "نصر، فوز"},
+                    {word: "Triumph", meaning: "انتصار، نصر"},
+                    {word: "Prosperity", meaning: "ازدهار، نجاح"},
+                    {word: "Fulfillment", meaning: "إنجاز، إشباع"}
+                ],
+                antonyms: [
+                    {word: "Failure", meaning: "فشل"},
+                    {word: "Defeat", meaning: "هزيمة، خسارة"},
+                    {word: "Loss", meaning: "خسارة، فقدان"},
+                    {word: "Setback", meaning: "نكسة، تراجع"},
+                    {word: "Disappointment", meaning: "خيبة أمل"}
+                ]
+            },
+            {
+                id: 18,
+                word: "Magnificent",
+                meaning: "رائع",
+                phonetic: "/mæɡˈnɪfɪsnt/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Splendid", meaning: "رائع، باهر"},
+                    {word: "Glorious", meaning: "مجيد، مشرِف"},
+                    {word: "Grand", meaning: "عظيم، فخم"},
+                    {word: "Majestic", meaning: "مهيب، جليل"},
+                    {word: "Superb", meaning: "رائع، ممتاز"},
+                    {word: "Impressive", meaning: "مثير للإعجاب"}
+                ],
+                antonyms: [
+                    {word: "Ordinary", meaning: "عادي، معتاد"},
+                    {word: "Plain", meaning: "بسيط، عادي"},
+                    {word: "Simple", meaning: "بسيط، غير معقد"},
+                    {word: "Unimpressive", meaning: "غير مثير للإعجاب"},
+                    {word: "Mediocre", meaning: "متوسط، عادي"}
+                ]
+            },
+            {
+                id: 19,
+                word: "Eloquent",
+                meaning: "فصيح، بليغ",
+                phonetic: "/ˈeləkwənt/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Articulate", meaning: "فصيح، واضح التعبير"},
+                    {word: "Fluent", meaning: "طليق اللسان، سلس"},
+                    {word: "Expressive", meaning: "معبر، دال"},
+                    {word: "Persuasive", meaning: "مقنع، مؤثر"},
+                    {word: "Silver-tongued", meaning: "فصيح، لبق"},
+                    {word: "Well-spoken", meaning: "لبق، فصيح"}
+                ],
+                antonyms: [
+                    {word: "Inarticulate", meaning: "غير فصيح، متلعثم"},
+                    {word: "Tongue-tied", meaning: "متلعثم، مرتبك"},
+                    {word: "Faltering", meaning: "متلعثم، متردد"},
+                    {word: "Mute", meaning: "أبكم، صامت"},
+                    {word: "Uncommunicative", meaning: "غير تواصلي، منغلق"}
+                ]
+            },
+            {
+                id: 20,
+                word: "Ubiquitous",
+                meaning: "موجود في كل مكان",
+                phonetic: "/juːˈbɪkwɪtəs/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Omnipresent", meaning: "موجود في كل مكان"},
+                    {word: "Pervasive", meaning: "منتشر، واسع الانتشار"},
+                    {word: "Universal", meaning: "عالمي، شامل"},
+                    {word: "Everywhere", meaning: "في كل مكان"},
+                    {word: "Widespread", meaning: "منتشر على نطاق واسع"},
+                    {word: "Commonplace", meaning: "شائع، مألوف"}
+                ],
+                antonyms: [
+                    {word: "Rare", meaning: "نادر"},
+                    {word: "Scarce", meaning: "قليل، نادر"},
+                    {word: "Limited", meaning: "محدود، مقيد"},
+                    {word: "Uncommon", meaning: "غير شائع، نادر"},
+                    {word: "Infrequent", meaning: "غير متكرر، نادر"}
+                ]
+            },
+            {
+                id: 21,
+                word: "Sagacious",
+                meaning: "حكيم، ذو بصيرة",
+                phonetic: "/səˈɡeɪʃəs/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Wise", meaning: "حكيم، عاقل"},
+                    {word: "Perceptive", meaning: "ذو إدراك، مدرك"},
+                    {word: "Discerning", meaning: "ذو تمييز، نافذ البصيرة"},
+                    {word: "Insightful", meaning: "ذو بصيرة، عميق الفهم"},
+                    {word: "Judicious", meaning: "رزين، حكيم"},
+                    {word: "Prudent", meaning: "حكيم، حذر"}
+                ],
+                antonyms: [
+                    {word: "Foolish", meaning: "أحمق، غبي"},
+                    {word: "Unwise", meaning: "غير حكيم"},
+                    {word: "Imprudent", meaning: "طائش، غير حكيم"},
+                    {word: "Injudicious", meaning: "غير رزين، غير حكيم"},
+                    {word: "Shortsighted", meaning: "قصير النظر"}
+                ]
+            },
+            {
+                id: 22,
+                word: "Pernicious",
+                meaning: "ضار، مؤذ",
+                phonetic: "/pəˈnɪʃəs/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Harmful", meaning: "ضار، مؤذ"},
+                    {word: "Damaging", meaning: "مدمر، مضر"},
+                    {word: "Destructive", meaning: "مدمر، هدام"},
+                    {word: "Deleterious", meaning: "ضار، مؤذ"},
+                    {word: "Noxious", meaning: "ضار، سام"},
+                    {word: "Injurious", meaning: "مضر، مؤذ"}
+                ],
+                antonyms: [
+                    {word: "Beneficial", meaning: "مفيد، نافع"},
+                    {word: "Helpful", meaning: "مفيد، مساعد"},
+                    {word: "Advantageous", meaning: "مفيد، مربح"},
+                    {word: "Wholesome", meaning: "صحي، مفيد"},
+                    {word: "Salutary", meaning: "مفيد، نافع"}
+                ]
+            },
+            {
+                id: 23,
+                word: "Exacerbate",
+                meaning: "يزيد سوءاً، يفاقم",
+                phonetic: "/ɪɡˈzæsərbeɪt/",
+                category: "verb",
+                level: "advanced",
+                synonyms: [
+                    {word: "Aggravate", meaning: "يزيد سوءاً، يفاقم"},
+                    {word: "Worsen", meaning: "يسوء، يزداد سوءاً"},
+                    {word: "Intensify", meaning: "يشتد، يزيد"},
+                    {word: "Amplify", meaning: "يكبر، يعظم"},
+                    {word: "Escalate", meaning: "يتصاعد، يزداد"},
+                    {word: "Inflame", meaning: "يثير، يلهب"}
+                ],
+                antonyms: [
+                    {word: "Alleviate", meaning: "يخفف، يخف"},
+                    {word: "Mitigate", meaning: "يخفف، يحد"},
+                    {word: "Relieve", meaning: "يخفف، يريح"},
+                    {word: "Ease", meaning: "يخفف، يسهل"},
+                    {word: "Soothe", meaning: "يهدئ، يخفف"}
+                ]
+            },
+            {
+                id: 24,
+                word: "Ephemeral",
+                meaning: "عابر، زائل",
+                phonetic: "/ɪˈfemərəl/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Temporary", meaning: "مؤقت، عارض"},
+                    {word: "Transient", meaning: "عابر، زائل"},
+                    {word: "Fleeting", meaning: "عابر، سريع الزوال"},
+                    {word: "Short-lived", meaning: "قصير الأجل"},
+                    {word: "Momentary", meaning: "لحظي، عابر"},
+                    {word: "Brief", meaning: "قصير، وجيز"}
+                ],
+                antonyms: [
+                    {word: "Permanent", meaning: "دائم، مستمر"},
+                    {word: "Lasting", meaning: "دائم، مستمر"},
+                    {word: "Enduring", meaning: "دائم، صامد"},
+                    {word: "Eternal", meaning: "أبدي، خالد"},
+                    {word: "Perpetual", meaning: "دائم، مستمر"}
+                ]
+            },
+            {
+                id: 25,
+                word: "Lucid",
+                meaning: "واضح، جلي",
+                phonetic: "/ˈluːsɪd/",
+                category: "adjective",
+                level: "advanced",
+                synonyms: [
+                    {word: "Clear", meaning: "واضح، صريح"},
+                    {word: "Transparent", meaning: "شفاف، واضح"},
+                    {word: "Understandable", meaning: "مفهوم، واضح"},
+                    {word: "Coherent", meaning: "مترابط، واضح"},
+                    {word: "Intelligible", meaning: "مفهوم، واضح"},
+                    {word: "Comprehensible", meaning: "مفهوم، واضح"}
+                ],
+                antonyms: [
+                    {word: "Unclear", meaning: "غير واضح"},
+                    {word: "Confusing", meaning: "مربك، محير"},
+                    {word: "Vague", meaning: "غامض، مبهم"},
+                    {word: "Obscure", meaning: "غامض، مبهم"},
+                    {word: "Ambiguous", meaning: "غامض، ذو معنى مزدوج"}
+                ]
+            }
+        ];
+
+        // حالة التطبيق
+        const appState = {
+            sidebarVisible: false,
+            currentFilter: 'all',
+            speechSettings: {
+                dialect: 'en-US',
+                rate: 1
+            }
+        };
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            renderSynonyms();
+            setupEventListeners();
+            setupScrollAnimations();
+            updateStats();
+            addClickEffects();
+        });
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // زر تبديل القائمة الجانبية
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', toggleSidebar);
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', toggleSidebar);
+            }
+            
+            // زر التمارين
+            const practiceBtn = document.getElementById('practiceBtn');
+            if (practiceBtn) {
+                practiceBtn.addEventListener('click', () => {
+                    showNotification('تمارين المرادفات سوف تكون متاحة قريباً', 'info');
+                });
+            }
+            
+            // البحث عند الضغط على Enter
+            const searchInput = document.getElementById('synonymsSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchSynonyms();
+                    }
+                });
+            }
+        }
+
+        // إضافة تأثيرات النقر
+        function addClickEffects() {
+            document.addEventListener('click', function(e) {
+                // البحث عن العنصر المناسب لإضافة تأثير النقر
+                if (e.target.classList.contains('word-display') || 
+                    e.target.classList.contains('synonym-word') || 
+                    e.target.classList.contains('antonym-word') ||
+                    e.target.classList.contains('word-phonetic')) {
+                    
+                    // إنشاء عنصر تأثير النقر
+                    const clickEffect = document.createElement('div');
+                    clickEffect.className = 'click-effect';
+                    
+                    // تحديد موقع النقر
+                    const rect = e.target.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    // إعداد تأثير النقر
+                    clickEffect.style.left = x + 'px';
+                    clickEffect.style.top = y + 'px';
+                    clickEffect.style.width = '20px';
+                    clickEffect.style.height = '20px';
+                    
+                    // إضافة التأثير إلى العنصر
+                    e.target.style.position = 'relative';
+                    e.target.appendChild(clickEffect);
+                    
+                    // إزالة التأثير بعد انتهاء الرسوم المتحركة
+                    setTimeout(() => {
+                        if (clickEffect.parentNode === e.target) {
+                            e.target.removeChild(clickEffect);
+                        }
+                    }, 500);
+                }
+            });
+        }
+
+        // تبديل القائمة الجانبية
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+                appState.sidebarVisible = !appState.sidebarVisible;
+            }
+        }
+
+        // عرض المرادفات الإنجليزية
+        function renderSynonyms(filteredSynonyms = null) {
+            const synonymsToDisplay = filteredSynonyms || englishSynonyms;
+            const container = document.getElementById('synonymsContainer');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (synonymsToDisplay.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            synonymsToDisplay.forEach((word, index) => {
+                const wordCard = document.createElement('div');
+                wordCard.className = `word-card animate-on-scroll`;
+                wordCard.setAttribute('data-letter', word.word.charAt(0));
+                wordCard.style.animationDelay = `${index * 0.05}s`;
+                
+                const categoryClass = `${word.category}-category`;
+                const categoryText = getCategoryName(word.category);
+                const levelClass = `level-${word.level}`;
+                const levelText = getLevelName(word.level);
+                
+                wordCard.innerHTML = `
+                    <div class="word-header">
+                        <div class="level-indicator ${levelClass}">${levelText}</div>
+                        <div class="word-display english-text" onclick="speakWord('${word.word}')">
+                            ${word.word}
+                            <span class="word-category-tag ${categoryClass}">${categoryText}</span>
+                        </div>
+                        <div class="word-meaning">${word.meaning}</div>
+                        <div class="word-phonetic english-text" onclick="speakPhonetic('${word.phonetic.replace(/\//g, '')}')">
+                            ${word.phonetic}
+                        </div>
+                    </div>
+                    <div class="word-body">
+                        <div class="synonyms-section">
+                            <h4><i class="fas fa-sync-alt"></i> المرادفات (${word.synonyms.length})</h4>
+                            <div class="synonyms-grid">
+                                ${word.synonyms.map(synonym => `
+                                    <div class="synonym-item">
+                                        <div class="synonym-word english-text" onclick="speakWord('${synonym.word}')">
+                                            ${synonym.word}
+                                        </div>
+                                        <div class="synonym-meaning">${synonym.meaning}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="antonyms-section">
+                            <h4><i class="fas fa-times-circle"></i> الأضداد (${word.antonyms.length})</h4>
+                            <div class="antonyms-grid">
+                                ${word.antonyms.map(antonym => `
+                                    <div class="antonym-item">
+                                        <div class="antonym-word english-text" onclick="speakWord('${antonym.word}')">
+                                            ${antonym.word}
+                                        </div>
+                                        <div class="antonym-meaning">${antonym.meaning}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="pronunciation-controls">
+                            <button class="pronunciation-btn word" onclick="speakWord('${word.word}')">
+                                <i class="fas fa-play"></i> نطق الكلمة
+                            </button>
+                            <button class="pronunciation-btn synonyms" onclick="speakAllSynonyms(${word.id})">
+                                <i class="fas fa-sync-alt"></i> نطق المرادفات
+                            </button>
+                            <button class="pronunciation-btn antonyms" onclick="speakAllAntonyms(${word.id})">
+                                <i class="fas fa-times-circle"></i> نطق الأضداد
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(wordCard);
+            });
+            
+            // تفعيل تأثيرات التمرير بعد إضافة العناصر
+            setTimeout(() => {
+                const animateElements = document.querySelectorAll('.animate-on-scroll');
+                animateElements.forEach(el => {
+                    if (isElementInViewport(el)) {
+                        el.classList.add('animated');
+                    }
+                });
+            }, 100);
+        }
+
+        // الحصول على اسم الفئة
+        function getCategoryName(category) {
+            switch(category) {
+                case 'noun': return 'اسم';
+                case 'verb': return 'فعل';
+                case 'adjective': return 'صفة';
+                case 'adverb': return 'حال';
+                default: return category;
+            }
+        }
+
+        // الحصول على اسم المستوى
+        function getLevelName(level) {
+            switch(level) {
+                case 'beginner': return 'مبتدئ';
+                case 'intermediate': return 'متوسط';
+                case 'advanced': return 'متقدم';
+                case 'pro': return 'محترف';
+                default: return level;
+            }
+        }
+
+        // البحث في المرادفات
+        function searchSynonyms() {
+            const searchInput = document.getElementById('synonymsSearchInput');
+            if (!searchInput) return;
+            
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            
+            if (searchTerm === '') {
+                renderSynonyms();
+                updateFilterButtons('all');
+                return;
+            }
+            
+            const filteredSynonyms = englishSynonyms.filter(word => {
+                // البحث في الكلمة الرئيسية ومعناها
+                if (word.word.toLowerCase().includes(searchTerm) || 
+                    word.meaning.toLowerCase().includes(searchTerm)) {
+                    return true;
+                }
+                
+                // البحث في المرادفات
+                for (const synonym of word.synonyms) {
+                    if (synonym.word.toLowerCase().includes(searchTerm) || 
+                        synonym.meaning.toLowerCase().includes(searchTerm)) {
+                        return true;
+                    }
+                }
+                
+                // البحث في الأضداد
+                for (const antonym of word.antonyms) {
+                    if (antonym.word.toLowerCase().includes(searchTerm) || 
+                        antonym.meaning.toLowerCase().includes(searchTerm)) {
+                        return true;
+                    }
+                }
+                
+                return false;
+            });
+            
+            renderSynonyms(filteredSynonyms);
+            updateFilterButtons('search');
+            updateStats(filteredSynonyms);
+            
+            showNotification(`تم العثور على ${filteredSynonyms.length} كلمة`, 'info');
+        }
+
+        // تصفية المرادفات حسب المستوى
+        function filterSynonyms(filterType) {
+            appState.currentFilter = filterType;
+            updateFilterButtons(filterType);
+            
+            let filteredSynonyms = [];
+            
+            switch(filterType) {
+                case 'all':
+                    filteredSynonyms = englishSynonyms;
+                    break;
+                case 'beginner':
+                    filteredSynonyms = englishSynonyms.filter(word => word.level === 'beginner');
+                    break;
+                case 'intermediate':
+                    filteredSynonyms = englishSynonyms.filter(word => word.level === 'intermediate');
+                    break;
+                case 'advanced':
+                    filteredSynonyms = englishSynonyms.filter(word => word.level === 'advanced');
+                    break;
+                default:
+                    filteredSynonyms = englishSynonyms;
+            }
+            
+            renderSynonyms(filteredSynonyms);
+            updateStats(filteredSynonyms);
+            
+            if (filteredSynonyms.length === 0) {
+                showNotification('لا توجد كلمات تطابق معايير التصفية', 'info');
+            }
+        }
+
+        // تحديث أزرار التصفية
+        function updateFilterButtons(activeFilter) {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                if (btn.dataset.filter === activeFilter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStats(filteredSynonyms = null) {
+            const synonymsToCount = filteredSynonyms || englishSynonyms;
+            
+            const totalWords = synonymsToCount.length;
+            let synonymsCount = 0;
+            let antonymsCount = 0;
+            let meaningsCount = totalWords; // الكلمات الرئيسية
+            
+            synonymsToCount.forEach(word => {
+                synonymsCount += word.synonyms.length;
+                antonymsCount += word.antonyms.length;
+                meaningsCount += word.synonyms.length + word.antonyms.length;
+            });
+            
+            document.getElementById('totalWords').textContent = totalWords;
+            document.getElementById('synonymsCount').textContent = synonymsCount;
+            document.getElementById('antonymsCount').textContent = antonymsCount;
+            document.getElementById('meaningsCount').textContent = meaningsCount;
+        }
+
+        // تعيين اللهجة
+        function setDialect(dialect) {
+            appState.speechSettings.dialect = dialect;
+            
+            // تحديث أزرار اللهجة النشطة
+            const dialectButtons = document.querySelectorAll('.dialect-btn');
+            dialectButtons.forEach(btn => {
+                btn.classList.remove('active');
+                
+                if (dialect === 'en-US' && btn.textContent.includes('أمريكي')) {
+                    btn.classList.add('active');
+                } else if (dialect === 'en-GB' && btn.textContent.includes('بريطاني')) {
+                    btn.classList.add('active');
+                } else if (dialect === 'en-AU' && btn.textContent.includes('أسترالي')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            showNotification(`تم تعيين النطق إلى اللهجة ${getDialectName(dialect)}`, 'info');
+        }
+
+        // الحصول على اسم اللهجة
+        function getDialectName(dialectCode) {
+            switch(dialectCode) {
+                case 'en-US': return 'الأمريكية';
+                case 'en-GB': return 'البريطانية';
+                case 'en-AU': return 'الأسترالية';
+                default: return 'الأمريكية';
+            }
+        }
+
+        // نطق الكلمة
+        function speakWord(word) {
+            speakText(word);
+        }
+
+        // نطق جميع مرادفات كلمة معينة
+        function speakAllSynonyms(wordId) {
+            const word = englishSynonyms.find(w => w.id === wordId);
+            if (!word) return;
+            
+            const synonymsText = word.synonyms.map(s => s.word).join(', ');
+            speakText(`Synonyms for ${word.word}: ${synonymsText}`);
+        }
+
+        // نطق جميع أضداد كلمة معينة
+        function speakAllAntonyms(wordId) {
+            const word = englishSynonyms.find(w => w.id === wordId);
+            if (!word) return;
+            
+            const antonymsText = word.antonyms.map(a => a.word).join(', ');
+            speakText(`Antonyms for ${word.word}: ${antonymsText}`);
+        }
+
+        // نطق النص
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // إيقاف أي نطق سابق
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = appState.speechSettings.dialect;
+                utterance.rate = appState.speechSettings.rate;
+                utterance.volume = 1;
+                
+                // محاولة اختيار صوت مناسب
+                const voices = speechSynthesis.getVoices();
+                let preferredVoice = null;
+                
+                // البحث عن صوت يناسب اللهجة المختارة
+                if (appState.speechSettings.dialect === 'en-US') {
+                    preferredVoice = voices.find(voice => 
+                        voice.lang.startsWith('en-US') && voice.name.includes('US')
+                    );
+                } else if (appState.speechSettings.dialect === 'en-GB') {
+                    preferredVoice = voices.find(voice => 
+                        voice.lang.startsWith('en-GB') && voice.name.includes('UK')
+                    );
+                } else if (appState.speechSettings.dialect === 'en-AU') {
+                    preferredVoice = voices.find(voice => 
+                        voice.lang.startsWith('en-AU') || voice.name.includes('Australia')
+                    );
+                }
+                
+                // إذا لم يتم العثور على صوت مناسب، استخدم أول صوت باللغة الإنجليزية
+                if (!preferredVoice) {
+                    preferredVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+                
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                
+                // إضافة مستمع للأحداث
+                utterance.onstart = function() {
+                    showNotification(`جاري نطق: ${text.substring(0, 50)}...`, 'info');
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                showNotification('ميزة النطق غير مدعومة في هذا المتصفح', 'error');
+            }
+        }
+
+        // نطق الصوتيات
+        function speakPhonetic(phoneticText) {
+            // إزالة الأقواس إذا كانت موجودة
+            const cleanText = phoneticText.replace(/[\/\[\]]/g, '');
+            speakText(cleanText);
+        }
+
+        // إظهار كلمات المستوى المبتدئ
+        function showBeginnerWords() {
+            filterSynonyms('beginner');
+        }
+
+        // إظهار كلمات المستوى المتقدم
+        function showAdvancedWords() {
+            filterSynonyms('advanced');
+        }
+
+        // طباعة دليل المرادفات
+        function printSynonyms() {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html dir="rtl">
+                <head>
+                    <title>دليل المرادفات الإنجليزية - معهد لوس أنجلوس</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; }
+                        .english-text { direction: ltr; text-align: left; unicode-bidi: embed; font-family: 'Segoe UI', Arial, sans-serif; }
+                        h1 { color: #1a237e; text-align: center; }
+                        h2 { color: #283593; border-bottom: 2px solid #ff6f00; padding-bottom: 10px; }
+                        .word-section { margin-bottom: 30px; border: 1px solid #ddd; padding: 20px; border-radius: 10px; }
+                        .word-header { text-align: center; margin-bottom: 20px; }
+                        .word-display { font-size: 2rem; font-weight: bold; color: #1a237e; margin-bottom: 10px; }
+                        .word-meaning { font-size: 1.3rem; color: #666; margin-bottom: 10px; }
+                        .word-phonetic { background: #f5f5f5; padding: 5px; border-radius: 5px; font-size: 0.9rem; margin: 5px 0; display: inline-block; }
+                        .synonyms-section, .antonyms-section { margin: 20px 0; }
+                        .section-title { color: #1a237e; font-size: 1.1rem; margin-bottom: 10px; font-weight: bold; }
+                        .synonyms-grid, .antonyms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+                        .synonym-item, .antonym-item { border: 1px solid #ddd; padding: 15px; border-radius: 8px; }
+                        .synonym-word, .antonym-word { font-weight: bold; margin-bottom: 8px; }
+                        .synonym-word { color: #2E7D32; }
+                        .antonym-word { color: #d32f2f; }
+                        .synonym-meaning, .antonym-meaning { color: #666; font-size: 0.9rem; }
+                        .level-badge { display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; color: white; margin-right: 10px; }
+                        .beginner { background: #4CAF50; }
+                        .intermediate { background: #FF9800; }
+                        .advanced { background: #F44336; }
+                        .category-badge { display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; margin-right: 10px; }
+                        .noun { background: #e3f2fd; color: #1565c0; border: 1px solid #2196F3; }
+                        .verb { background: #e8f5e9; color: #2e7d32; border: 1px solid #4CAF50; }
+                        .adjective { background: #fff3e0; color: #EF6C00; border: 1px solid #FF9800; }
+                        .page-break { page-break-after: always; }
+                        @media print {
+                            .no-print { display: none; }
+                            .synonyms-grid, .antonyms-grid { grid-template-columns: repeat(3, 1fr); }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>دليل المرادفات الإنجليزية - معهد لوس أنجلوس</h1>
+                    <p>تحت إشراف الأستاذ محمد عمر شائف الصبيحي - النسخة المطبوعة ${new Date().toLocaleDateString('ar-EG')}</p>
+                    <hr>
+                    
+                    <h2>المرادفات والأضداد الإنجليزية (${englishSynonyms.length} كلمة رئيسية)</h2>
+                    ${englishSynonyms.map((word, index) => {
+                        const levelClass = word.level;
+                        const levelText = word.level === 'beginner' ? 'مبتدئ' : 
+                                        word.level === 'intermediate' ? 'متوسط' : 
+                                        word.level === 'advanced' ? 'متقدم' : 'محترف';
+                        
+                        const categoryClass = word.category;
+                        const categoryText = word.category === 'noun' ? 'اسم' : 
+                                            word.category === 'verb' ? 'فعل' : 
+                                            word.category === 'adjective' ? 'صفة' : 
+                                            word.category === 'adverb' ? 'حال' : word.category;
+                        
+                        return `
+                            <div class="word-section">
+                                <div class="word-header">
+                                    <div class="word-display english-text">
+                                        <span class="level-badge ${levelClass}">${levelText}</span>
+                                        <span class="category-badge ${categoryClass}">${categoryText}</span>
+                                        ${word.word}
+                                    </div>
+                                    <div class="word-meaning">${word.meaning}</div>
+                                    <div class="word-phonetic english-text">${word.phonetic}</div>
+                                </div>
+                                
+                                <div class="synonyms-section">
+                                    <div class="section-title">المرادفات (${word.synonyms.length})</div>
+                                    <div class="synonyms-grid">
+                                        ${word.synonyms.map(synonym => `
+                                            <div class="synonym-item">
+                                                <div class="synonym-word english-text">${synonym.word}</div>
+                                                <div class="synonym-meaning">${synonym.meaning}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <div class="antonyms-section">
+                                    <div class="section-title">الأضداد (${word.antonyms.length})</div>
+                                    <div class="antonyms-grid">
+                                        ${word.antonyms.map(antonym => `
+                                            <div class="antonym-item">
+                                                <div class="antonym-word english-text">${antonym.word}</div>
+                                                <div class="antonym-meaning">${antonym.meaning}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            ${(index + 1) % 3 === 0 ? '<div class="page-break"></div>' : ''}
+                        `;
+                    }).join('')}
+                    
+                    <div style="margin-top: 50px; text-align: center; color: #666; font-size: 14px;">
+                        <p>© 2026 معهد لوس أنجلوس للتميز اللغوي والتبادل الثقافي</p>
+                        <p>جميع الحقوق محفوظة - للاستخدام التعليمي فقط</p>
+                        <p><strong>ملاحظة:</strong> انقر على أي كلمة في النسخة الإلكترونية لسماع نطقها.</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // إعداد تأثيرات التمرير
+        function setupScrollAnimations() {
+            function checkVisibility() {
+                document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                    if (isElementInViewport(el)) {
+                        el.classList.add('animated');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkVisibility);
+            checkVisibility();
+        }
+
+        // التحقق إذا كان العنصر في منطقة العرض
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9 &&
+                rect.bottom >= 0
+            );
+        }
+
+        // إظهار الإشعار
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.classList.add(type);
+            
+            const icon = type === 'error' ? 'fa-exclamation-circle' : 
+                         type === 'info' ? 'fa-info-circle' : 'fa-check-circle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <div class="notification-content">
+                    <strong>${type === 'error' ? 'حدث خطأ' : type === 'info' ? 'معلومة' : 'تم بنجاح'}</strong>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+
+        // تهيئة أصوات النطق عند تحميل الصفحة
+        window.speechSynthesis.getVoices();
+        
+        // بعض المتصفحات تحتاج إلى انتظار تحميل الأصوات
+        setTimeout(() => {
+            window.speechSynthesis.getVoices();
+        }, 1000);
+    </script>
+</body>
+</html>
